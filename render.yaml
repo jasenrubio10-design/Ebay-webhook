@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: ebay-webhook
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: EBAY_VERIFICATION_TOKEN
+        sync: false   # you'll paste this in the Render dashboard
+      - key: EBAY_ENDPOINT_URL
+        sync: false   # e.g. https://ebay-webhook.onrender.com/ebay/account-deletion
